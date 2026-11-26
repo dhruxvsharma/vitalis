@@ -61,3 +61,11 @@ src/
 
 - The anatomy image is a user-supplied asset; replace `src/assets/body.webp` with any 2:3 transparent PNG/WebP and adjust organ and zone coordinates.
 - Inter Tight loads from Google Fonts; swap the `<link>` in `index.html` to self-host.
+
+## Completed pages
+
+Navigate between Overview, Vitals, Nutrition, Sleep, and Activity using the header. Each page has a direct hash link, for example #nutrition. The original anatomy overview is preserved.
+
+New pages support reading history with unit validation, meal logging and energy totals, hydration logging and undo, saved sleep schedules, activity logging, step goals, chart period controls, and keyword filtering. Personal entries are stored only in this browser using localStorage. The default metrics and charts are simulated demo data, not connected device data. The period controls switch sample chart datasets.
+
+The dist folder contains the production build. Serve it over HTTP using any static host. To develop, run npm install and npm run dev. To rebuild, run npm run build.
