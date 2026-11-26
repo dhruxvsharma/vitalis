@@ -1,0 +1,15 @@
+:root {
+  color-scheme: light;
+  --card: #fff;
+  --ink: #1a1212;
+  --mute: #8c7b7a;
+  --acc: #e04848;
+  --acc2: #ff8f8a;
+  --soft: #fbe9e7;
+  --dark1: #5c1214;
+  --dark2: #260607;
+  --warn: #ff5a55;
+  --line: #f0dcd9;
+  --shadow: 0 10px 30px rgba(60, 10, 12, .12);
+  --font: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}

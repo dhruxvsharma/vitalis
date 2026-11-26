@@ -1,0 +1,79 @@
+.anatomy {
+  position: relative;
+  grid-row: 1 / 4;
+  min-height: 740px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(180deg, var(--soft), var(--card) 80%);
+}
+
+/* zoom controls */
+.tools { position: absolute; top: 14px; left: 14px; z-index: 3; display: flex; gap: 4px; padding: 5px; background: var(--card); border-radius: 99px; box-shadow: var(--shadow); }
+.tools button { width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; color: var(--ink); font-size: 16px; cursor: pointer; transition: .2s; }
+.tools button:hover { background: var(--soft); }
+
+/* figure */
+#stage { position: absolute; inset: 0 0 120px 0; display: grid; place-items: center; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+#figure { position: relative; height: 96%; aspect-ratio: 2 / 3; }
+#body-img {
+  display: block; width: 100%; height: 100%;
+  filter: drop-shadow(0 12px 24px rgba(160, 40, 40, .25));
+  -webkit-mask-image: linear-gradient(#000 78%, transparent 100%);
+  mask-image: linear-gradient(#000 78%, transparent 100%);
+}
+
+/* organ glows */
+.organ {
+  position: absolute; transform: translate(-50%, -50%); border-radius: 50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, .55), rgba(255, 40, 40, .5) 50%, transparent);
+  transition: opacity .5s;
+}
+.organ.on { opacity: 1; animation: glow 1.2s ease-in-out infinite; }
+@keyframes glow { 50% { transform: translate(-50%, -50%) scale(1.18); opacity: .7; } }
+
+/* dotted key zones + leader lines */
+#zones { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+#zones g { opacity: .5; transition: opacity .25s; }
+#zones g.hot { opacity: 1; }
+#zones g.off { opacity: 0; }
+#zones ellipse, #zones line { fill: none; stroke: var(--acc); stroke-width: 1.1; stroke-dasharray: 1.2 2.6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#zones ellipse { fill: rgba(224, 72, 72, .05); }
+
+/* pointers */
+.ptr {
+  position: absolute; left: var(--x); top: var(--y); z-index: 4; padding: 0;
+  width: 15px; height: 15px; border-radius: 50%; cursor: pointer;
+  transform: translate(-50%, -50%);
+  background: rgba(224, 72, 72, .6); border: 2px solid rgba(255, 255, 255, .55);
+  opacity: .5; transition: opacity .25s, transform .2s;
+}
+.ptr::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid var(--acc); opacity: 0; animation: ring 2s infinite; }
+@keyframes ring { 0% { transform: scale(.6); opacity: .8; } 100% { transform: scale(1.5); opacity: 0; } }
+.ptr:hover, .ptr:focus-visible { opacity: 1; background: var(--acc); transform: translate(-50%, -50%) scale(1.18); }
+.ptr.off { opacity: 0; pointer-events: none; }
+
+.ptr .pt {
+  position: absolute; top: 50%; left: calc(100% + 14px); display: block; padding: 8px 12px; text-align: left; white-space: nowrap;
+  color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
+  opacity: 0; pointer-events: none; transform: translate(-6px, -50%); transition: .2s;
+}
+.ptr.r .pt { left: auto; right: calc(100% + 14px); transform: translate(6px, -50%); }
+.ptr:hover .pt, .ptr:focus-visible .pt { opacity: 1; transform: translate(0, -50%); }
+.pt b { display: block; font-weight: 300; font-size: 24px; letter-spacing: -1px; line-height: 1.1; }
+.pt em { font-style: normal; font-size: 10px; color: var(--acc); }
+
+/* system rail */
+.rail {
+  position: absolute; left: 50%; bottom: 190px; z-index: 4; transform: translateX(-50%);
+  display: flex; gap: 2px; padding: 6px; border-radius: 20px;
+  background: rgba(255, 255, 255, .88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.rail button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 12px 6px; border: 0; border-radius: 14px; background: none; color: var(--mute); cursor: pointer; transition: .2s; }
+.rail button span { font-size: 10px; letter-spacing: .2px; }
+.rail button:hover:not(.on) { background: var(--soft); }
+.rail button.on { background: var(--acc); color: #fff; }
+
+/* blood pressure dial */
+.scrim { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 260px; pointer-events: none; background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, .88) 42%, #fff 100%); }
+.gauge { position: absolute; bottom: 0; left: 50%; z-index: 3; width: min(440px, 98%); transform: translateX(-50%); cursor: pointer; }

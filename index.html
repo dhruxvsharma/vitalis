@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vitalis · Health Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="logo">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="var(--acc)"/><path d="M4 14h5l2-5 3 9 2-4h6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Vitalis
+      </div>
+      <nav id="nav" aria-label="Sections">
+        <button class="on">Overview</button><button>Vitals</button><button>Nutrition</button><button>Sleep</button><button>Activity</button>
+      </nav>
+      <label class="search"><span aria-hidden="true">⌕</span><input id="search" placeholder="Search by keyword"><span class="kbd">⌘ K</span></label>
+      <div class="avatar">AR</div>
+    </header>
+
+    <main class="grid">
+      <!-- Anatomy panel: rail, pointers, zones and organ glows are built in components/anatomy.js -->
+      <section class="anatomy" aria-label="Body overview">
+        <div class="tools">
+          <button id="zoom-in" title="Zoom in">＋</button>
+          <button id="zoom-out" title="Zoom out">－</button>
+          <button id="zoom-reset" title="Reset">⟲</button>
+        </div>
+        <div id="stage">
+          <div id="figure">
+            <img id="body-img" alt="Anatomical body" src="/src/assets/body.webp">
+            <svg id="zones" viewBox="0 0 100 150" aria-hidden="true"></svg>
+          </div>
+        </div>
+        <div id="rail" class="rail" role="tablist" aria-label="Body systems"></div>
+        <div class="scrim"></div>
+        <svg class="gauge" data-open="bp" viewBox="0 0 400 196" aria-label="Blood pressure">
+          <defs><linearGradient id="dome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a1517"/><stop offset="1" stop-color="#2a0708"/></linearGradient></defs>
+          <g id="bp-ticks"></g>
+          <path d="M82 192A118 118 0 0 1 318 192Z" fill="url(#dome)"/>
+          <text x="200" y="150" text-anchor="middle" font-size="38" font-weight="200" fill="#fff" id="bp-value">120/80</text>
+          <text x="200" y="172" text-anchor="middle" font-size="11" fill="#e0a9a5">Blood pressure · mmHg</text>
+        </svg>
+      </section>
+
+      <article class="card" data-stat="sleep" data-tags="sleep rest night">
+        <div class="lbl">Sleep ☾</div>
+        <div class="big">7h 24m</div>
+        <div class="lbl" id="sleep-caption">Last night · 89% quality</div>
+        <svg id="sleep-chart" viewBox="0 0 300 100" class="chart">
+          <path id="sleep-area" fill="var(--soft)"/><path id="sleep-line" fill="none" stroke="var(--acc)" stroke-width="2"/>
+          <line id="sleep-cursor" y1="0" y2="100" stroke="var(--acc)" opacity="0"/>
+          <circle id="sleep-dot" r="5" fill="var(--card)" stroke="var(--acc)" stroke-width="2" opacity="0"/>
+        </svg>
+      </article>
+
+      <article class="card dk" data-stat="temp" data-tags="body temperature heatmap">
+        <div class="card-head"><b>Body Temperature</b><span class="lbl">Heatmap</span></div>
+        <div class="lbl legend"><span style="color:#ff5a55">■</span> Elevated &nbsp;<span style="color:#a52a30">■</span> Stable &nbsp;<span style="color:#5a1a1d">■</span> Cool</div>
+        <div class="heat" id="heat"></div>
+      </article>
+
+      <article class="card hr" data-stat="hr" data-tags="heart rate bpm pulse">
+        <div class="card-head"><b>Heart Rate</b><span><b class="num-sm" id="hr-now">70</b> <span class="unit">bpm</span></span></div>
+        <div class="bars" id="hr-bars"></div>
+        <div class="axis"><span>12am</span><span>4am</span><span>8am</span><span>12pm</span><span>4pm</span><span>8pm</span></div>
+      </article>
+
+      <div class="mini">
+        <article class="card dk" data-stat="spo2" data-tags="blood oxygen spo2 saturation">
+          <div class="big" id="spo2-now">98%</div><div class="lbl">SpO₂ saturation</div>
+          <svg id="spo2-wave" viewBox="0 0 120 40" class="chart"></svg><div class="lbl">Blood oxygen</div>
+        </article>
+        <article class="card" data-stat="body" data-tags="body composition lean mass">
+          <div class="lbl">Body composition</div>
+          <svg viewBox="0 0 120 60" id="comp-dots" class="chart"></svg>
+          <div class="big center">48.2</div><div class="lbl center">kg · lean mass</div>
+        </article>
+        <article class="card" data-stat="steps" data-tags="steps activity movement">
+          <div class="big" id="steps-now">6,420</div><div class="lbl">steps today</div>
+          <svg viewBox="0 0 120 50" class="chart"><path d="M0 40 C20 40 20 10 40 14 S60 44 80 26 S105 6 120 10" fill="none" stroke="var(--acc)" stroke-width="2"/></svg>
+          <div class="lbl">Activity</div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <div id="tip" role="tooltip"></div>
+  <div id="modal"><div class="card" id="modal-box"></div></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

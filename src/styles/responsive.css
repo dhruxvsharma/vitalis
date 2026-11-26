@@ -1,0 +1,12 @@
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .anatomy { grid-row: auto; grid-column: 1 / 3; }
+  .hr, .mini { grid-column: 1 / 3; }
+  #nav { order: 3; flex-basis: 100%; }
+}
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+  .anatomy, .hr, .mini { grid-column: 1; }
+  .mini { grid-template-columns: 1fr; }
+  .rail button { padding: 7px 8px 5px; }
+}
